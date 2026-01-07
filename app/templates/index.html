@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wikipedia Scraper</title>
+    <style>
+        /* Fullscreen black background */
+        html, body {
+            height: 100%;
+            margin: 0;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Times New Roman", serif;
+            color: #fff;
+        }
+
+        /* Container to hold input box and summary */
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        /* Input box styling */
+        input[type=text] {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+
+        /* Submit button hidden: enter triggers submit */
+        button {
+            display: none;
+        }
+
+        /* Summary styling */
+        .summary {
+            margin-top: 20px;
+            background-color: #111;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <form method="POST">
+            <input type="text" name="query" placeholder="Type a word or phrase..." value="{{ query }}" autofocus>
+            <button type="submit">Search</button>
+        </form>
+
+        {% if summary %}
+        <div class="summary">
+            <p>{{ summary }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
